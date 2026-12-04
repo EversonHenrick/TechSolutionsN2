@@ -1,0 +1,47 @@
+name: CD - TechSolutions
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-techsolutions
+  cancel-in-progress: false
+
+jobs:
+  deploy_hml:
+    name: Deploy em Homologacao
+    runs-on: self-hosted
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Atualizar HML
+        run: |
+          docker compose -p techsolutions-hml -f compose.hml.yaml pull
+          docker compose -p techsolutions-hml -f compose.hml.yaml up -d
+
+      - name: Testar HML
+        run: |
+          curl -fsS http://localhost:8090 > /dev/null
+          echo "HML funcionando!"
+
+  deploy_prod:
+    name: Promover para Producao
+    runs-on: self-hosted
+    needs: deploy_hml
+    environment: production
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Atualizar PROD
+        run: |
+          docker compose -p techsolutions-prod -f compose.prod.yaml pull
+          docker compose -p techsolutions-prod -f compose.prod.yaml up -d
+
+      - name: Testar PROD
+        run: |
+          curl -fsS http://localhost:8092 > /dev/null
+          echo "PROD funcionando!"
