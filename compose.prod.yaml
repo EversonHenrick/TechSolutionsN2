@@ -1,0 +1,7 @@
+services:
+  web:
+    image: eversoneldenringsouls/techsolutions@sha256:58cd55fc11c885bce0f726112b7a5ca367153d750ea8000eea67e8fb4e1c4ce0
+    container_name: techsolutions-prod
+    ports:
+      - "8092:80"
+    restart: unless-stopped
