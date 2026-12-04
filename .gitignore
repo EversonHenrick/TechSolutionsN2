@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+secrets/
+*.sql
+*.log
+backups/
+__pycache__/
+*.py[cod]
