@@ -5,3 +5,5 @@ secrets/
 *.sql
 *.log
 backups/
+__pycache__/
+*.py[cod]
